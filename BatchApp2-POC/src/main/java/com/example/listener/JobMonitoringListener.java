@@ -1,0 +1,33 @@
+package com.example.listener;
+
+import java.util.Date;
+
+import org.springframework.batch.core.JobExecution;
+import org.springframework.batch.core.JobExecutionListener;
+import org.springframework.stereotype.Component;
+
+@Component("jmListener")
+public class JobMonitoringListener implements JobExecutionListener{
+	
+	private long startTime, endTime;
+	
+	public JobMonitoringListener() {
+		System.out.println("Job Monitoring Constructor:: 0-param constructor");
+	}
+	
+	@Override
+	public void beforeJob(JobExecution jobExecution) {
+		System.out.println("Job is about to start at:: " + new Date());
+		startTime = System.currentTimeMillis();
+	}
+	
+	@Override
+	public void afterJob(JobExecution jobExecution) {
+		startTime = System.currentTimeMillis();
+		System.out.println("Job completed at:: " + new Date());
+		System.out.println("Job Execution Time:: " + (endTime-startTime) + "ms");
+		System.out.println("Job Status:: " + jobExecution.getStatus());
+
+	}
+	
+}
